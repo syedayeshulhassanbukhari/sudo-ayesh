@@ -67,8 +67,18 @@ const person = () => ({
   })),
 });
 
+const faqSchema = (faqs: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(f => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+
 const projectSchema = (p: Project) => {
-  const isGame = p.categories.includes('Games') || p.categories.includes('Roblox');
+  const isGame = !p.software && (p.categories.includes('Games') || p.categories.includes('Roblox'));
   const live = p.links.find(l => l.kind === 'site' || l.kind === 'play' || l.kind === 'store');
   return {
     '@type': isGame ? 'VideoGame' : 'SoftwareApplication',
@@ -80,12 +90,19 @@ const projectSchema = (p: Project) => {
       : {}),
     ...(isGame
       ? { genre: p.kind, gamePlatform: p.engine === 'Roblox Studio' ? 'Roblox' : 'PC' }
-      : { applicationCategory: p.engine === 'Web' ? 'WebApplication' : 'MobileApplication' }),
-    operatingSystem: p.engine === 'Roblox Studio' ? 'Roblox' : undefined,
+      : { applicationCategory: p.software?.category ?? (p.engine === 'Web' ? 'WebApplication' : 'MobileApplication') }),
+    operatingSystem: p.software?.os ?? (p.engine === 'Roblox Studio' ? 'Roblox' : undefined),
     keywords: p.tags.join(', '),
     dateCreated: p.sortKey,
     creator: { '@id': `${absUrl()}#person` },
-    ...(live ? { sameAs: live.url } : {}),
+    ...(p.software
+      ? {
+          sameAs: p.software.repo,
+          downloadUrl: live?.url,
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+        }
+      : live ? { sameAs: live.url } : {}),
   };
 };
 
@@ -111,15 +128,7 @@ export function homeMeta(): PageMeta {
         dateModified: buildDate,
         mainEntity: person(),
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: FAQS.map(f => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
+      faqSchema(FAQS),
       {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
@@ -189,6 +198,18 @@ export function projectMeta(p: Project): PageMeta {
     keywords: [p.title, ...p.tags, PROFILE.name, PROFILE.handle, p.kind],
     jsonLd: [
       { '@context': 'https://schema.org', ...projectSchema(p) },
+      ...(p.software
+        ? [{
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareSourceCode',
+            name: p.title,
+            codeRepository: p.software.repo,
+            programmingLanguage: p.software.languages,
+            license: 'https://opensource.org/license/mit',
+            author: { '@type': 'Person', name: PROFILE.name, url: absUrl() },
+          }]
+        : []),
+      ...(p.faq ? [faqSchema(p.faq)] : []),
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -316,6 +337,7 @@ export function renderLlmsFullTxt(): string {
       `Tech: ${p.tags.join(', ')}`,
       ...p.links.map(l => `- [${l.label}](${l.url})`),
       '',
+      ...(p.faq ?? []).flatMap(f => [`### ${f.q}`, f.a, '']),
     ]),
     '# Services in detail',
     '',

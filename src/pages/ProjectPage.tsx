@@ -23,7 +23,7 @@ export default function ProjectPage() {
   const next = all[(index + 1) % all.length];
   const facts = [
     ['Role', project.role],
-    ['Engine', project.engine],
+    [project.software ? 'Built with' : 'Engine', project.engine],
     ['Period', project.period],
     ...(project.team ? [['Team', project.team]] : []),
     ...(project.org ? [['Studio / Org', project.org]] : []),
@@ -103,6 +103,20 @@ export default function ProjectPage() {
             <div className="mt-6">
               <Gallery shots={project.gallery} title={project.title} />
             </div>
+          </section>
+        )}
+
+        {project.faq && (
+          <section className="reveal mt-14" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" className="toon-heading text-2xl">Questions</h2>
+            <dl className="mt-6 max-w-3xl space-y-8">
+              {project.faq.map(f => (
+                <div key={f.q}>
+                  <dt className="font-tech text-xl font-bold text-white">{f.q}</dt>
+                  <dd className="mt-2 font-tech text-lg leading-relaxed text-slate-300">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         )}
 

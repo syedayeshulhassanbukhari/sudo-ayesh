@@ -217,6 +217,9 @@ export interface Project {
   gallery?: { src: string; caption: string }[]; // extra screenshots shown on the project page
   accent: string; // hex used for placeholder art when there's no image
   clientWork?: boolean;
+  // Set for tools and programs, so search engines get "software" data instead of "video game".
+  software?: { category: string; os: string; repo: string; languages: string[] };
+  faq?: { q: string; a: string }[]; // questions on the project page, also structured data and llms-full.txt
 }
 
 // Order here is the order on the page (List view). The Timeline view sorts by `sortKey`.
@@ -260,6 +263,63 @@ export const PROJECTS: Project[] = [
       { src: 'projectImages/pixel-war/shot_fight.webp', caption: 'Touch controls during a fight' },
     ],
     accent: '#c684ff',
+  },
+  {
+    slug: 'flex-mcp',
+    title: 'FLEX MCP',
+    kind: 'Roblox Studio MCP Server for Claude, Cursor & Codex',
+    summary:
+      'A free Windows program that connects Claude, Cursor, Codex, VS Code and other AI apps to Roblox Studio, so they can read and edit scripts, build, playtest and take pictures.',
+    overview: [
+      'FLEX MCP is an open-source MCP server for Roblox Studio. MCP (Model Context Protocol) is the standard that lets an AI app use other programs. With FLEX, you ask in your own words, for example "add a sprint button, start a playtest and check that it works", and the AI does it in the open place.',
+      'One setup file finds the AI apps on the PC, adds FLEX to the ones you choose and installs the Studio plugin. A panel in Studio shows the connection, keeps your keys and checks your setup for mistakes.',
+      'FLEX is my rewrite in Rust of the open-source robloxstudio-mcp by Chrrxs. In my tests of version 1.0 in December 2026 on one PC, its server started in 14 ms instead of 529 ms and used 3 MB of memory instead of 84 MB while idle. Finding, reading and editing five scripts, taking a picture and undoing it took 5 calls instead of 14. Work inside Studio is not faster.',
+    ],
+    highlights: [
+      '54 tools: scripts, properties, playtests with one or more players, pictures, video, profilers, Creator Store and more.',
+      'One undo for each change the AI makes, script text included.',
+      'An edit that would stop a working script from compiling is refused and marked, while the other scripts of the same edit are saved.',
+      'Installer for 22 AI apps, which backs up every settings file before it changes it.',
+      'API keys are pasted in Studio and stay on the PC, so the AI never sees them.',
+      'Models come from the open Blender project into Studio with one request.',
+    ],
+    role: 'Developer',
+    engine: 'Rust, Luau',
+    engineIcon: 'siRust',
+    period: '2026',
+    sortKey: '2026-12',
+    status: 'Live',
+    categories: ['Roblox', 'Apps & Web'],
+    tags: ['MCP server', 'Roblox Studio', 'Rust', 'Luau', 'Claude', 'Cursor', 'Codex', 'Windows'],
+    links: [
+      { label: 'Download for Windows', url: 'https://github.com/syedayeshulhassanbukhari/FLEX-MCP/releases/latest', kind: 'play' },
+      { label: 'Source and docs on GitHub', url: 'https://github.com/syedayeshulhassanbukhari/FLEX-MCP', kind: 'code' },
+    ],
+    image: 'projectImages/flex-mcp/cover.webp',
+    gallery: [
+      { src: 'projectImages/flex-mcp/setup.webp', caption: 'Check my setup finds two mistakes and says how to fix them' },
+      { src: 'projectImages/flex-mcp/keys.webp', caption: 'Keys are added in Studio, not in the chat' },
+    ],
+    accent: '#1f5eff',
+    software: { category: 'DeveloperApplication', os: 'Windows 10, Windows 11', repo: 'https://github.com/syedayeshulhassanbukhari/FLEX-MCP', languages: ['Rust', 'Luau'] },
+    faq: [
+      {
+        q: 'How do I connect Claude, Cursor or Codex to Roblox Studio?',
+        a: 'Download FLEX-MCP-Setup.exe from the newest release on GitHub and double-click it. Choose your AI apps, then restart them and Studio. In Studio, open Plugins > FLEX MCP: it says Connected. The file is not signed, so Windows may ask first: choose More info, then Run anyway.',
+      },
+      {
+        q: 'How is FLEX MCP different from the MCP server built into Roblox Studio?',
+        a: 'Roblox\'s own server comes with Studio, also works on Mac, and can create meshes, materials and avatars from text. FLEX is a separate, free program for Windows. It adds things that Roblox\'s tool list did not name in December 2026: edits to several scripts in one call, playtests with several players, breakpoints, profilers, models from Blender and a panel that checks your setup. If you only need the basics, start with Roblox\'s own.',
+      },
+      {
+        q: 'Which AI apps work with FLEX MCP?',
+        a: 'The setup supports 22 apps, among them Claude Code, Claude Desktop, Codex, Cursor, VS Code, Antigravity, Gemini CLI, Windsurf, Copilot CLI, OpenCode, Zed, Cline, Roo Code, Kiro and LM Studio. It is tested with Claude Code. The setup writes the settings for the other apps, but I have not tried each one yet.',
+      },
+      {
+        q: 'Is FLEX MCP free and safe to use?',
+        a: 'It is free and open source under the MIT licence, and its code is on GitHub. It runs on your own PC. The AI can change everything in the open place, so save before big changes. Ctrl+Z takes back its edits to the place.',
+      },
+    ],
   },
   {
     slug: 'dainty-gulli-danda',
@@ -763,6 +823,8 @@ export const KEYWORDS = [
   'Luau',
   'Roblox UI designer',
   'Roblox VFX',
+  'Roblox Studio MCP server',
+  'FLEX MCP',
   'portfolio',
 ];
 
@@ -787,6 +849,10 @@ export const FAQS: { q: string; a: string }[] = [
   {
     q: `What has ${PROFILE.firstName} shipped?`,
     a: `Locked In Fear, a UE5 horror-survival game with enemy AI that hears the player\'s real microphone (500+ wishlists), and Vermilian Mask, a live Roblox experience at Zehn Studio 26, as its sole VFX artist and UI/UX owner.`,
+  },
+  {
+    q: 'What is FLEX MCP?',
+    a: `A free, open-source Windows program by ${PROFILE.name} that connects Claude, Cursor, Codex, VS Code and other AI apps to Roblox Studio, so they can edit scripts, build, playtest and take pictures. It is an MCP server written in Rust, with 54 tools.`,
   },
   {
     q: `Is ${PROFILE.firstName} open to studio roles?`,
