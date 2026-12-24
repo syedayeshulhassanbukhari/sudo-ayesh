@@ -12,7 +12,7 @@ export const SITE = {
   themeColor: '#1e293b',
   ogImage: 'og-image.png',
   // Paste the content value from Google Search Console's "HTML tag" verification here.
-  googleSiteVerification: '',
+  googleSiteVerification: '40yO3If85OFisK48PBN2WkJmUKkgIF8GnhdnuRVCa0s',
 };
 
 export const PROFILE = {
