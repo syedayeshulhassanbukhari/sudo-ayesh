@@ -194,6 +194,15 @@ export interface ProjectLink {
   kind: 'play' | 'site' | 'devlog' | 'video' | 'code' | 'store';
 }
 
+export interface ProjectVideo {
+  youtube: string; // video id
+  title: string;
+  description: string;
+  poster: string; // path inside /public
+  uploaded: string; // ISO date with timezone
+  duration: string; // ISO 8601, e.g. "PT1M"
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -215,6 +224,7 @@ export interface Project {
   image?: string; // cover image, path inside /public
   imageFit?: 'cover' | 'contain'; // 'contain' for portrait images so nothing gets cropped
   gallery?: { src: string; caption: string }[]; // extra screenshots shown on the project page
+  video?: ProjectVideo; // shown at the top of the project page instead of the cover, also structured data
   accent: string; // hex used for placeholder art when there's no image
   clientWork?: boolean;
   // Set for tools and programs, so search engines get "software" data instead of "video game".
@@ -293,10 +303,20 @@ export const PROJECTS: Project[] = [
     tags: ['MCP server', 'Roblox Studio', 'Rust', 'Luau', 'Claude', 'Cursor', 'Codex', 'Windows'],
     links: [
       { label: 'Download for Windows', url: 'https://github.com/syedayeshulhassanbukhari/FLEX-MCP/releases/latest', kind: 'play' },
+      { label: 'Watch on YouTube', url: 'https://youtu.be/4YKqx5QJchA', kind: 'video' },
       { label: 'Source and docs on GitHub', url: 'https://github.com/syedayeshulhassanbukhari/FLEX-MCP', kind: 'code' },
     ],
     image: 'projectImages/flex-mcp/cover.webp',
+    video: {
+      youtube: '4YKqx5QJchA',
+      title: 'FLEX MCP: Let AI Build in Roblox Studio (Free, Open Source)',
+      description: 'One minute with FLEX MCP: an AI app builds a rainbow path with coins in Roblox Studio, playtests it, has a broken script edit refused, and one undo takes a change back. Recorded in Studio with prepared requests; waiting times are cut.',
+      poster: 'projectImages/flex-mcp/video.webp',
+      uploaded: '2026-12-25T01:20:00+05:00',
+      duration: 'PT1M',
+    },
     gallery: [
+      { src: 'projectImages/flex-mcp/cover.webp', caption: 'The FLEX MCP panel in Studio' },
       { src: 'projectImages/flex-mcp/setup.webp', caption: 'Check my setup finds two mistakes and says how to fix them' },
       { src: 'projectImages/flex-mcp/keys.webp', caption: 'Keys are added in Studio, not in the chat' },
     ],

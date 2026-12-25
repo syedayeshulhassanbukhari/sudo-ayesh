@@ -209,6 +209,18 @@ export function projectMeta(p: Project): PageMeta {
             author: { '@type': 'Person', name: PROFILE.name, url: absUrl() },
           }]
         : []),
+      ...(p.video
+        ? [{
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: p.video.title,
+            description: p.video.description,
+            thumbnailUrl: absUrl(p.video.poster),
+            uploadDate: p.video.uploaded,
+            duration: p.video.duration,
+            embedUrl: `https://www.youtube.com/embed/${p.video.youtube}`,
+          }]
+        : []),
       ...(p.faq ? [faqSchema(p.faq)] : []),
       {
         '@context': 'https://schema.org',

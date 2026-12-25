@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { PROFILE, PROJECTS } from '@/data/portfolio';
 import { ProjectArt } from '@/components/ProjectArt';
+import { ProjectVideo } from '@/components/ProjectVideo';
 import { Gallery } from '@/components/Gallery';
 import { StatusChip, ProjectLinks } from '@/components/ProjectBits';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -52,8 +53,9 @@ export default function ProjectPage() {
         </header>
 
         <div className="toon-card mt-8 aspect-video overflow-hidden p-0">
-          <ProjectArt project={project} eager />
+          {project.video ? <ProjectVideo key={project.slug} video={project.video} /> : <ProjectArt project={project} eager />}
         </div>
+        {project.video && <p className="mt-3 font-tech text-base text-slate-400">{project.video.description}</p>}
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="reveal">
