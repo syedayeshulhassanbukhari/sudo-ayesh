@@ -62,11 +62,14 @@ export default function Header() {
           <span className="hx-nm">{PROFILE.name}<small>Game dev · UE5 · Roblox</small></span>
         </Link>
         <nav className={`hx-nav${open ? ' open' : ''}`} id="hx-nav" aria-label="Sections">
-          {NAV.map(n => (
-            <Link key={n.id} to={`/#${n.id}`} onClick={() => go(n.id)} aria-current={current === n.id ? 'true' : undefined}>
-              {n.label}
-            </Link>
-          ))}
+          {NAV.map(n => {
+            const active = n.to ? pathname.replace(/\/$/, '') === n.to : onHome && current === n.id;
+            return (
+              <Link key={n.id} to={n.to ?? `/#${n.id}`} onClick={() => (n.to ? setOpen(false) : go(n.id))} aria-current={active ? 'true' : undefined}>
+                {n.label}
+              </Link>
+            );
+          })}
         </nav>
         <Link className="hx-btn sm loot go hx-hire" to="/#contact" onClick={() => go('contact')}>Hire me</Link>
         <button ref={menuBtn} className="hx-menu-btn" type="button" aria-expanded={open} aria-controls="hx-nav" onClick={() => setOpen(o => !o)}>

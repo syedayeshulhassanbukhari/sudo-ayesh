@@ -4,8 +4,10 @@
 import { PROJECTS, SERVICES, type Project } from './portfolio';
 import { ANIMATIONS, COLLECTIONS, MODEL_TOTAL } from './models';
 
-export const NAV = [
+// id = a section of the home page; `to` = the link opens its own page instead.
+export const NAV: { label: string; id: string; to?: string }[] = [
   { label: 'My Games', id: 'my-games' },
+  { label: 'FLEX MCP', id: 'flex-mcp', to: '/project/flex-mcp' },
   { label: 'Modeling', id: 'modeling' },
   { label: 'Animation', id: 'animation' },
   { label: 'VFX', id: 'vfx' },

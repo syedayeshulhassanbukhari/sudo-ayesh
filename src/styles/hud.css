@@ -305,8 +305,8 @@ html.fx-cursor, html.fx-cursor * { cursor: none !important; }
   .hx-price.wide { grid-column: auto; }
   .hx-price.feat .hx-checks { grid-template-columns: minmax(0, 1fr); }
 }
-/* name plus five links needs ~1080px; below that the links fold into the menu */
-@media (max-width: 1080px) {
+/* name plus eight links needs ~1180px; below that the links fold into the menu */
+@media (max-width: 1200px) {
   .hx-menu-btn { display: inline-flex; }
   .hx-nav { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 4px 16px 16px; }
   .hx-nav:not(.open) { display: none; }
