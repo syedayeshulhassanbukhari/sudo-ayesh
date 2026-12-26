@@ -7,6 +7,7 @@ import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
 import ProjectPage from './pages/ProjectPage';
 import CollectionPage from './pages/CollectionPage';
+import GuidePage from './pages/GuidePage';
 import NotFound from './pages/NotFound';
 import './styles/hud.css';
 
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/project/:slug" element={<ProjectPage />} />
           <Route path="/collection/:slug" element={<CollectionPage />} />
+          <Route path="/guide/:slug" element={<GuidePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

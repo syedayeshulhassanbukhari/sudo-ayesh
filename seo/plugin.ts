@@ -7,8 +7,9 @@ import path from 'node:path';
 import type { Plugin, ResolvedConfig } from 'vite';
 import { SITE, PROFILE, PROJECTS } from '../src/data/portfolio';
 import { COLLECTIONS } from '../src/data/models';
+import { GUIDES } from '../src/data/guides';
 import {
-  homeMeta, projectMeta, collectionMeta, collectionPath, renderHead, renderLlmsTxt, renderLlmsFullTxt, absUrl, projectPath,
+  homeMeta, projectMeta, collectionMeta, collectionPath, guideMeta, guidePath, renderHead, renderLlmsTxt, renderLlmsFullTxt, absUrl, projectPath,
 } from '../src/seo/meta';
 
 const HEAD_RE = /<!-- seo:head -->[\s\S]*?<!-- \/seo:head -->/;
@@ -52,6 +53,11 @@ export function seoPlugin(): Plugin {
         write(path.join(collectionPath(c.slug), 'index.html'), indexHtml.replace(HEAD_RE, head(renderHead(collectionMeta(c)))));
       }
 
+      // One static page per written guide
+      for (const g of GUIDES) {
+        write(path.join(guidePath(g.slug), 'index.html'), indexHtml.replace(HEAD_RE, head(renderHead(guideMeta(g)))));
+      }
+
       // GitHub Pages serves 404.html for unknown paths; the SPA router shows its own not-found view.
       write('404.html', indexHtml.replace(
         /<meta name="robots" content="[^"]*" \/>/,
@@ -59,7 +65,7 @@ export function seoPlugin(): Plugin {
       ));
 
       const today = new Date().toISOString().slice(0, 10);
-      const urls = ['', ...PROJECTS.map(p => projectPath(p.slug)), ...COLLECTIONS.map(c => collectionPath(c.slug))];
+      const urls = ['', ...PROJECTS.map(p => projectPath(p.slug)), ...COLLECTIONS.map(c => collectionPath(c.slug)), ...GUIDES.map(g => guidePath(g.slug))];
       write('sitemap.xml', [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',

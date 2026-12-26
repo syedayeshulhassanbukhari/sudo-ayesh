@@ -5,6 +5,7 @@ import {
   MILESTONES, KEYWORDS, PROJECTS, SERVICES, FAQS, type Project,
 } from '../data/portfolio';
 import type { Collection } from '../data/models';
+import { GUIDES, type Guide } from '../data/guides';
 
 export interface PageMeta {
   path: string; // relative to the site root, '' for home, e.g. 'project/locked-in-fear/'
@@ -235,6 +236,45 @@ export function projectMeta(p: Project): PageMeta {
   };
 }
 
+export const guidePath = (slug: string) => `guide/${slug}/`;
+
+export function guideMeta(g: Guide): PageMeta {
+  const project = PROJECTS.find(p => p.slug === g.project);
+  const trail = [
+    { name: PROFILE.name, item: absUrl() },
+    ...(project ? [{ name: project.title, item: absUrl(projectPath(project.slug)) }] : []),
+    { name: g.title, item: absUrl(guidePath(g.slug)) },
+  ];
+  return {
+    path: guidePath(g.slug),
+    title: `${g.title} (MCP setup) | ${PROFILE.name}`,
+    description: g.description,
+    image: absUrl(g.image),
+    imageAlt: g.imageAlt,
+    type: 'article',
+    keywords: g.keywords,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: g.title,
+        description: g.description,
+        image: absUrl(g.image),
+        url: absUrl(guidePath(g.slug)),
+        datePublished: g.published,
+        dateModified: g.updated,
+        inLanguage: 'en',
+        author: { '@type': 'Person', name: PROFILE.name, url: absUrl() },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, ...t })),
+      },
+    ],
+  };
+}
+
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -298,6 +338,9 @@ export function renderLlmsTxt(): string {
     ...PROJECTS.map(
       p => `- [${p.title}](${absUrl(projectPath(p.slug))}): ${p.kind}. ${p.summary} Tech: ${p.tags.join(', ')}.`,
     ),
+    '',
+    '## Guides',
+    ...GUIDES.map(g => `- [${g.title}](${absUrl(guidePath(g.slug))}): ${g.description}`),
     '',
     '## Services (freelance, via Fiverr)',
     ...SERVICES.map(s => `- [${s.title}](${s.url}): from $${s.priceFrom}, ${s.deliveryDays}-day delivery. ${s.summary}`),

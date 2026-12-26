@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { PROFILE, PROJECTS } from '@/data/portfolio';
+import { GUIDES } from '@/data/guides';
 import { ProjectArt } from '@/components/ProjectArt';
 import { ProjectVideo } from '@/components/ProjectVideo';
 import { Gallery } from '@/components/Gallery';
@@ -22,6 +23,7 @@ export default function ProjectPage() {
   if (!project) return <NotFound />;
 
   const next = all[(index + 1) % all.length];
+  const guides = GUIDES.filter(g => g.project === project.slug);
   const facts = [
     ['Role', project.role],
     [project.software ? 'Built with' : 'Engine', project.engine],
@@ -96,6 +98,12 @@ export default function ProjectPage() {
                 Client project: builds and source aren&rsquo;t public. Happy to walk through the work on a call.
               </p>
             ) : null}
+            {guides.map(g => (
+              <p key={g.slug} className="font-tech text-lg text-slate-300">
+                Guide:{' '}
+                <Link to={`/guide/${g.slug}/`} className="text-toon-glow underline underline-offset-4 hover:text-white">{g.title}</Link>
+              </p>
+            ))}
           </aside>
         </div>
 
