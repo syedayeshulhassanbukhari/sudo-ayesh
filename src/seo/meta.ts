@@ -90,9 +90,9 @@ const projectSchema = (p: Project) => {
       ? { image: [...new Set([p.image, ...(p.gallery ?? []).map(g => g.src)].filter(Boolean) as string[])].map(i => absUrl(i)) }
       : {}),
     ...(isGame
-      ? { genre: p.kind, gamePlatform: p.engine === 'Roblox Studio' ? 'Roblox' : 'PC' }
+      ? { genre: p.kind, gamePlatform: p.platforms ?? (p.engine === 'Roblox Studio' ? 'Roblox' : 'PC') }
       : { applicationCategory: p.software?.category ?? (p.engine === 'Web' ? 'WebApplication' : 'MobileApplication') }),
-    operatingSystem: p.software?.os ?? (p.engine === 'Roblox Studio' ? 'Roblox' : undefined),
+    operatingSystem: p.software?.os ?? p.platforms?.join(', ') ?? (p.engine === 'Roblox Studio' ? 'Roblox' : undefined),
     keywords: p.tags.join(', '),
     dateCreated: p.sortKey,
     creator: { '@id': `${absUrl()}#person` },
@@ -103,7 +103,9 @@ const projectSchema = (p: Project) => {
           isAccessibleForFree: true,
           offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
         }
-      : live ? { sameAs: live.url } : {}),
+      : p.platforms
+        ? { isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: live?.url } }
+        : live ? { sameAs: live.url } : {}),
   };
 };
 

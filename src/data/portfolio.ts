@@ -225,12 +225,27 @@ export interface Project {
   imageFit?: 'cover' | 'contain'; // 'contain' for portrait images so nothing gets cropped
   gallery?: { src: string; caption: string }[]; // extra screenshots shown on the project page
   video?: ProjectVideo; // shown at the top of the project page instead of the cover, also structured data
+  platforms?: string[]; // for games with downloads; goes into the search data
   accent: string; // hex used for placeholder art when there's no image
   clientWork?: boolean;
   // Set for tools and programs, so search engines get "software" data instead of "video game".
   software?: { category: string; os: string; repo: string; languages: string[] };
   faq?: { q: string; a: string }[]; // questions on the project page, also structured data and llms-full.txt
 }
+
+// Downloads of the small Godot games. A new version gets a new release tag: change it here.
+const GAME_FILES = 'https://github.com/syedayeshulhassanbukhari/sudo-ayesh/releases/download/games-v0.1';
+
+const installFaq = (game: string) => [
+  {
+    q: `How do I install ${game} on Android?`,
+    a: 'Download the APK file and open it. Android asks once if your browser may install apps: allow it, then choose Install. It needs Android 7 or newer on a 64-bit phone. The game asks for one permission, vibration.',
+  },
+  {
+    q: `Is ${game} free?`,
+    a: 'Yes. It is free, has no ads and works offline.',
+  },
+];
 
 // Order here is the order on the page (List view). The Timeline view sorts by `sortKey`.
 export const PROJECTS: Project[] = [
@@ -260,6 +275,7 @@ export const PROJECTS: Project[] = [
     status: 'Live',
     categories: ['Games'],
     tags: ['Godot 4', 'GDScript', 'Pixel art', 'Android', 'Windows', 'Boss fights'],
+    platforms: ['Android', 'Windows'],
     links: [
       { label: 'Download (Android & Windows)', url: 'https://syedayeshulhassanbukhari.github.io/Pixel-War/', kind: 'play' },
       { label: 'Watch trailer', url: 'https://syedayeshulhassanbukhari.github.io/sudo-ayesh/media/godot/pixel-war-trailer.mp4', kind: 'video' },
@@ -273,6 +289,204 @@ export const PROJECTS: Project[] = [
       { src: 'projectImages/pixel-war/shot_fight.webp', caption: 'Touch controls during a fight' },
     ],
     accent: '#c684ff',
+  },
+  {
+    slug: 'comet-in-bloom',
+    title: 'Comet in Bloom',
+    kind: 'Godot 4 One-Touch Arcade Game',
+    summary:
+      'A calm one-touch arcade game for Android and Windows: you are a small comet made of ice, and you water planets until they bloom.',
+    overview: [
+      'Hold to circle a planet, let go to fly on. Every lap grows flowers, and every flower costs ice. The ice is both your water and your life, so the comet gets smaller as the garden grows. A planet in full bloom gives some ice back.',
+      'There are 24 skies in three chapters, an endless mode called Long Night, and eight comets to unlock with stars. It is played upright with one thumb, and a sky takes under a minute.',
+    ],
+    highlights: [
+      'One control for the whole game: hold and let go.',
+      'Each flower plays the next note of a scale, so a full lap becomes a small melody.',
+      'Clean flights, near misses and full blooms each have their own sound, movement and vibration.',
+      'Three goals for each sky: get home, bloom every planet, save enough ice.',
+      'A bot plays the skies in tests, to check that each one can be finished.',
+    ],
+    role: 'Solo developer',
+    engine: 'Godot 4',
+    engineIcon: 'siGodotengine',
+    period: '2026',
+    sortKey: '2026-12',
+    status: 'Live',
+    categories: ['Games'],
+    tags: ['Godot 4', 'GDScript', 'Arcade', 'One-touch', 'Android', 'Windows'],
+    platforms: ['Android', 'Windows'],
+    links: [
+      { label: 'Download for Android', url: `${GAME_FILES}/Comet-in-Bloom.apk`, kind: 'play' },
+      { label: 'Download for Windows', url: `${GAME_FILES}/Comet-in-Bloom-Windows.zip`, kind: 'site' },
+    ],
+    image: 'projectImages/comet-in-bloom/cover.webp',
+    gallery: [
+      { src: 'projectImages/comet-in-bloom/bloom.webp', caption: 'One lap around a planet brings it into bloom' },
+      { src: 'projectImages/comet-in-bloom/skies.webp', caption: 'Skies from the three chapters' },
+      { src: 'projectImages/comet-in-bloom/goals.webp', caption: 'The sky map, the home star and the three goals' },
+    ],
+    accent: '#8b6cff',
+    faq: installFaq('Comet in Bloom'),
+  },
+  {
+    slug: 'the-dream-laundry',
+    title: 'The Dream Laundry',
+    kind: 'Godot 4 Shop Management Game',
+    summary:
+      'A cozy shop game for Android and Windows: sleepy animals bring their bad dreams, and you wash each one into the colour they wish for.',
+    overview: [
+      'You run a laundromat that opens at midnight. Put a dream in a drum, add soap, start the machine and hand the dream back. Red and blue make purple, yellow and blue make green, and all three make mud.',
+      'Everything in one drum mixes, so two customers can solve each other\'s colour without any soap. Twenty nights lead from Moon Street to Cloud Station, and an endless Night Shift opens on the way.',
+    ],
+    highlights: [
+      'Colour mixing as the main puzzle, with a bonus for a perfect pair.',
+      'Fast service builds a rush that pays more coins.',
+      'Upgrades between nights: more drums, faster motors, softer chairs, and decorations for the shop.',
+      'Flat retro poster style without any outlines.',
+      'Star goals for each night were set by measuring how much a test bot earns.',
+    ],
+    role: 'Solo developer',
+    engine: 'Godot 4',
+    engineIcon: 'siGodotengine',
+    period: '2026',
+    sortKey: '2026-12',
+    status: 'Live',
+    categories: ['Games'],
+    tags: ['Godot 4', 'GDScript', 'Shop management', 'Cozy', 'Android', 'Windows'],
+    platforms: ['Android', 'Windows'],
+    links: [
+      { label: 'Download for Android', url: `${GAME_FILES}/The-Dream-Laundry.apk`, kind: 'play' },
+      { label: 'Download for Windows', url: `${GAME_FILES}/The-Dream-Laundry-Windows.zip`, kind: 'site' },
+    ],
+    image: 'projectImages/the-dream-laundry/cover.webp',
+    gallery: [
+      { src: 'projectImages/the-dream-laundry/pair.webp', caption: 'A perfect pair: two customers served from one drum' },
+      { src: 'projectImages/the-dream-laundry/cloud-station.webp', caption: 'Cloud Station, the second half of the game' },
+      { src: 'projectImages/the-dream-laundry/shop.webp', caption: 'Upgrades between the nights' },
+      { src: 'projectImages/the-dream-laundry/nights.webp', caption: 'Moon Street, the first ten nights' },
+    ],
+    accent: '#ff6f59',
+    faq: installFaq('The Dream Laundry'),
+  },
+  {
+    slug: 'rhyme-before-bed',
+    title: 'Rhyme Before Bed',
+    kind: 'Godot 4 Roguelite Card Game',
+    summary:
+      'A roguelite card game for Android and Windows: put children to sleep with silly rhymes made from word cards.',
+    overview: [
+      'You hold seven word cards. Pick up to four, and they become a verse of a real poem. Rhymes and themes replace poker hands: a couplet is worth a little, four words that rhyme are worth a lot, and the order of the cards matters.',
+      'A run has nine bedtimes, and every third child is fussy and changes a rule. Between bedtimes you buy plush toys and special words that change how verses count. Finished poems are kept in a book.',
+    ],
+    highlights: [
+      '32 illustrated word cards, each with its own lines for the poem.',
+      '24 plush toys that change the rules, with room for five on the shelf.',
+      'Four starting books and four difficulty levels, plus endless bedtimes after a win.',
+      'Cut paper picture-book style.',
+      'Balance checked with bots that play whole runs, one simple and one careful.',
+    ],
+    role: 'Solo developer',
+    engine: 'Godot 4',
+    engineIcon: 'siGodotengine',
+    period: '2026',
+    sortKey: '2026-12',
+    status: 'Live',
+    categories: ['Games'],
+    tags: ['Godot 4', 'GDScript', 'Card game', 'Roguelite', 'Android', 'Windows'],
+    platforms: ['Android', 'Windows'],
+    links: [
+      { label: 'Download for Android', url: `${GAME_FILES}/Rhyme-Before-Bed.apk`, kind: 'play' },
+      { label: 'Download for Windows', url: `${GAME_FILES}/Rhyme-Before-Bed-Windows.zip`, kind: 'site' },
+    ],
+    image: 'projectImages/rhyme-before-bed/cover.webp',
+    gallery: [
+      { src: 'projectImages/rhyme-before-bed/verse.webp', caption: 'Four cards become a verse' },
+      { src: 'projectImages/rhyme-before-bed/toy-box.webp', caption: 'The Toy Box between bedtimes' },
+      { src: 'projectImages/rhyme-before-bed/poems.webp', caption: 'Every finished poem is kept' },
+      { src: 'projectImages/rhyme-before-bed/asleep.webp', caption: 'Mila is asleep' },
+    ],
+    accent: '#f7b538',
+    faq: installFaq('Rhyme Before Bed'),
+  },
+  {
+    slug: 'knit-beat',
+    title: 'Knit Beat',
+    kind: 'Godot 4 Rhythm Game',
+    summary:
+      'A cozy rhythm game for Android and Windows: every tap on the beat is a stitch, and the finished song is a scarf.',
+    overview: [
+      'Loops of wool slide down two yarns. Tap left or right when they reach the needles, and the scarf grows under your thumbs. Good timing gives a clean pattern, a miss leaves a loose loop, and the scarf shows both.',
+      'At the end an animal friend puts the scarf on, and it stays in your wardrobe. There are six songs, each with an Easy and a Cable level, six friends and five wool colours.',
+    ],
+    highlights: [
+      'The scarf is drawn stitch by stitch from how you played.',
+      'Six songs written as note lists, so the game knows the exact time of every note.',
+      'A sound delay test in Settings, for phones and wireless headphones.',
+      'No failing in the middle of a song.',
+      'Background, buttons and friends all look like wool and felt.',
+    ],
+    role: 'Solo developer',
+    engine: 'Godot 4',
+    engineIcon: 'siGodotengine',
+    period: '2026',
+    sortKey: '2026-12',
+    status: 'Live',
+    categories: ['Games'],
+    tags: ['Godot 4', 'GDScript', 'Rhythm game', 'Cozy', 'Android', 'Windows'],
+    platforms: ['Android', 'Windows'],
+    links: [
+      { label: 'Download for Android', url: `${GAME_FILES}/Knit-Beat.apk`, kind: 'play' },
+      { label: 'Download for Windows', url: `${GAME_FILES}/Knit-Beat-Windows.zip`, kind: 'site' },
+    ],
+    image: 'projectImages/knit-beat/cover.webp',
+    gallery: [
+      { src: 'projectImages/knit-beat/scarf.webp', caption: 'From the first row to the finished scarf' },
+      { src: 'projectImages/knit-beat/songs.webp', caption: 'The song list, a fast song and its result' },
+      { src: 'projectImages/knit-beat/wardrobe.webp', caption: 'The wardrobe, a perfect end and the choice of friend and wool' },
+    ],
+    accent: '#e2a63b',
+    faq: installFaq('Knit Beat'),
+  },
+  {
+    slug: 'web-warden',
+    title: 'Web Warden',
+    kind: 'Godot 4 Defence Strategy Game',
+    summary:
+      'A defence game for Android and Windows: you are a tiny spider who guards a lantern by drawing the web around it, thread by thread.',
+    overview: [
+      'Moths and other night visitors fly to the lantern and drink its light. You draw threads between twigs to stop them, and the spider runs along those threads to tuck each visitor in. It can only walk on silk, so the web is also your road network.',
+      'Nobody gets hurt. In the morning the visitors fly home and leave gifts, and you choose one of three. There are twelve nights in a garden and an old attic, and an endless mode called Long Dark.',
+    ],
+    highlights: [
+      'Free drawing: new knots appear where threads cross, and small triangles hold twice as long.',
+      'Seven kinds of visitors, from gnats to a ghost moth that only triangles can hold.',
+      'Twelve gifts that change how the next nights play.',
+      'Moonlit silhouettes where only the important things glow.',
+      'The spider\'s legs are animated in code, so they step on the threads you drew.',
+    ],
+    role: 'Solo developer',
+    engine: 'Godot 4',
+    engineIcon: 'siGodotengine',
+    period: '2026',
+    sortKey: '2026-12',
+    status: 'Live',
+    categories: ['Games'],
+    tags: ['Godot 4', 'GDScript', 'Tower defence', 'Strategy', 'Android', 'Windows'],
+    platforms: ['Android', 'Windows'],
+    links: [
+      { label: 'Download for Android', url: `${GAME_FILES}/Web-Warden.apk`, kind: 'play' },
+      { label: 'Download for Windows', url: `${GAME_FILES}/Web-Warden-Windows.zip`, kind: 'site' },
+    ],
+    image: 'projectImages/web-warden/cover.webp',
+    gallery: [
+      { src: 'projectImages/web-warden/garden.webp', caption: 'A full web in the garden' },
+      { src: 'projectImages/web-warden/attic.webp', caption: 'The Old Attic, with two spiders' },
+      { src: 'projectImages/web-warden/gifts.webp', caption: 'Morning gifts: take one of three' },
+      { src: 'projectImages/web-warden/nights.webp', caption: 'The twelve nights' },
+    ],
+    accent: '#8ef0d8',
+    faq: installFaq('Web Warden'),
   },
   {
     slug: 'flex-mcp',

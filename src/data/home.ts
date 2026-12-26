@@ -24,7 +24,7 @@ export const SKILL_CARDS: { glyph: string; name: string; note: string; tags: str
   { glyph: 'UE5', name: 'Unreal Engine 5', note: 'Player controllers, stealth and NPC AI in C++ and Blueprints, tuned to hold frame rate on mid-range PCs.', tags: ['C++', 'Blueprints', 'AI Perception'], image: 'projectImages/locked-in-fear.jpg' },
   { glyph: 'RBX', name: 'Roblox Development', note: 'Full Roblox games and systems in Luau: core loops, data saving, shops, game passes and leaderboards.', tags: ['Luau', 'DataStores', 'Remotes'], image: 'media/dainty/g-m2-drive.webp' },
   { glyph: 'C#', name: 'Unity Development', note: 'Gameplay mechanics, physics and tools in C# for PC and mobile.', tags: ['C#', 'Physics', 'Tools'], code: '<k>void</k> FixedUpdate() {\n    rb.AddForce(input * speed);\n}' },
-  { glyph: 'GD', name: 'Godot', note: 'Pixel War, a full action game for Android and Windows, built solo in Godot 4 with GDScript.', tags: ['GDScript', 'Godot 4', 'Android'], image: 'media/godot/pixel-war.webp' },
+  { glyph: 'GD', name: 'Godot', note: 'Pixel War and five smaller games for Android and Windows, built solo in Godot 4 with GDScript.', tags: ['GDScript', 'Godot 4', 'Android'], image: 'media/godot/pixel-war.webp' },
   { glyph: '3D', name: '3D Modeling', note: 'Characters, weapons, props and full environment kits in Blender, low-poly and game-ready.', tags: ['Blender', 'Texturing', 'Low-poly'], image: 'media/dainty/blender-overview.webp' },
   { glyph: 'ANM', name: 'Rigging & Animation', note: 'Creature and character rigs with attack, flight and combo animations for Roblox and Unity.', tags: ['Rigging', 'IK', 'Keyframe'], image: 'media/anim/winged-lion-flight.webp' },
   { glyph: 'FX', name: 'VFX', note: 'Anime and combat effects: slashes, beams, auras, impacts and full skill sets, light enough for mobile.', tags: ['Particles', 'Beams', 'Trails'], image: 'media/vfx/crimson_finish.webp' },
@@ -160,6 +160,10 @@ export const SECTIONS: WorkSection[] = [
     blurb: 'Games in Godot 4 and GDScript, out now for Android and Windows.',
     items: [
       { ...fromProject(bySlug('pixel-war')), video: 'media/godot/pixel-war-sm.mp4', poster: 'media/godot/pixel-war.webp', full: 'media/godot/pixel-war-trailer.mp4' },
+      fromProject(bySlug('comet-in-bloom')),
+      // card.webp = the menu in the card's 4:3 shape, so the title is not cut off
+      ...['the-dream-laundry', 'rhyme-before-bed', 'web-warden'].map(s => ({ ...fromProject(bySlug(s)), image: `projectImages/${s}/card.webp` })),
+      fromProject(bySlug('knit-beat')),
       { key: 'godot-2', slot: 'Shader Lab', name: '', note: '' },
       { key: 'godot-3', slot: 'Tools & Plugins', name: '', note: '' },
     ],
