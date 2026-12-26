@@ -4,12 +4,12 @@ import { homeMeta } from '@/seo/meta';
 import { PROFILE } from '@/data/portfolio';
 import { asset } from '@/lib/asset';
 import { Link } from 'react-router';
-import { PRICES, RELEASES, SECTIONS, SKILL_CARDS, TICKER } from '@/data/home';
+import { MORE_GAMES, PRICES, RELEASES, SECTIONS, SKILL_CARDS, TICKER } from '@/data/home';
 import { VideoTile } from '@/components/hud/VideoTile';
 import { BootScreen } from '@/components/hud/BootScreen';
 import { Scramble } from '@/components/hud/Scramble';
 import { WorkSection } from '@/components/hud/WorkSection';
-import { Wire } from '@/components/hud/Card';
+import { Card, Wire } from '@/components/hud/Card';
 import { initials } from '@/components/hud/Header';
 import { bootDone } from '@/components/hud/boot';
 import { Lightbox } from '@/components/hud/Lightbox';
@@ -52,7 +52,7 @@ function Hero() {
           <div className="hx-tagline">UE5 · Roblox · Godot · Blender</div>
           <p>I build games and game-ready assets in Unreal Engine 5, Roblox and Blender: NPC AI, 3D models, animation, UI and VFX.</p>
           <div className="hx-ctas">
-            <a className="hx-btn solid go" href="#modeling">View work</a>
+            <a className="hx-btn solid go" href="#my-games">View work</a>
             <a className="hx-btn red" href={PROFILE.studio.url} target="_blank" rel="noopener">Odd Studios ↗</a>
             <a className="hx-btn" href="#contact">Contact</a>
           </div>
@@ -73,7 +73,7 @@ function Hero() {
 function MyGames() {
   return (
     <section className="hx-sec" id="my-games" aria-labelledby="my-games-h">
-      <SecHead idx="Released" id="my-games-h" title="My Games" blurb="Games I designed, built and released myself. Free to play." />
+      <SecHead idx="Released" id="my-games-h" title="My Games" blurb="Seven games I designed, built and released myself. All free, for Android and Windows." />
       <div className="hx-releases">
         {RELEASES.map(g => (
           <article key={g.slug} className="hx-release">
@@ -97,6 +97,9 @@ function MyGames() {
             </div>
           </article>
         ))}
+      </div>
+      <div className="hx-grid hx-more-games">
+        {MORE_GAMES.map(g => <Card key={g.key} it={g} section="My Games" />)}
       </div>
     </section>
   );

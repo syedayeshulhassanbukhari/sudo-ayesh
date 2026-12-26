@@ -39,7 +39,7 @@ export default function ProjectPage() {
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link to="/" className="hover:text-white">{PROFILE.name}</Link></li>
             <li aria-hidden="true">/</li>
-            <li><Link to="/#projects" className="hover:text-white">Projects</Link></li>
+            <li><Link to="/#my-games" className="hover:text-white">Projects</Link></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="text-toon-glow">{project.title}</li>
           </ol>
@@ -131,7 +131,7 @@ export default function ProjectPage() {
         )}
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-toon-line pt-8">
-          <Link to="/#projects" className="btn-toon btn-ghost">
+          <Link to="/#my-games" className="btn-toon btn-ghost">
             <ArrowLeft size={16} aria-hidden="true" /> All projects
           </Link>
           {next && next.slug !== project.slug && (

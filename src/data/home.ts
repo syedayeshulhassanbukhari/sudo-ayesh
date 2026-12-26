@@ -1,18 +1,18 @@
 // Content for the home page HUD layout. Projects, services and the profile still live in
 // portfolio.ts (SEO, project pages and llms.txt read them from there); this file only says
 // how the home page groups and labels them.
-import { PROJECTS, SERVICES, type Project } from './portfolio';
+import { PROJECTS, SERVICES, SHADOW_FILES, type Project } from './portfolio';
 import { ANIMATIONS, COLLECTIONS, MODEL_TOTAL } from './models';
 
 // id = a section of the home page; `to` = the link opens its own page instead.
 export const NAV: { label: string; id: string; to?: string }[] = [
   { label: 'My Games', id: 'my-games' },
-  { label: 'FLEX MCP', id: 'flex-mcp', to: '/project/flex-mcp' },
+  { label: 'Unreal', id: 'unreal' },
+  { label: 'Roblox', id: 'roblox' },
   { label: 'Modeling', id: 'modeling' },
   { label: 'Animation', id: 'animation' },
   { label: 'VFX', id: 'vfx' },
-  { label: 'Games', id: 'games' },
-  { label: 'Skills', id: 'skills' },
+  { label: 'FLEX MCP', id: 'flex-mcp', to: '/project/flex-mcp' },
   { label: 'Prices', id: 'prices' },
 ];
 
@@ -24,7 +24,7 @@ export const SKILL_CARDS: { glyph: string; name: string; note: string; tags: str
   { glyph: 'UE5', name: 'Unreal Engine 5', note: 'Player controllers, stealth and NPC AI in C++ and Blueprints, tuned to hold frame rate on mid-range PCs.', tags: ['C++', 'Blueprints', 'AI Perception'], image: 'projectImages/locked-in-fear.jpg' },
   { glyph: 'RBX', name: 'Roblox Development', note: 'Full Roblox games and systems in Luau: core loops, data saving, shops, game passes and leaderboards.', tags: ['Luau', 'DataStores', 'Remotes'], image: 'media/dainty/g-m2-drive.webp' },
   { glyph: 'C#', name: 'Unity Development', note: 'Gameplay mechanics, physics and tools in C# for PC and mobile.', tags: ['C#', 'Physics', 'Tools'], code: '<k>void</k> FixedUpdate() {\n    rb.AddForce(input * speed);\n}' },
-  { glyph: 'GD', name: 'Godot', note: 'Pixel War and five smaller games for Android and Windows, built solo in Godot 4 with GDScript.', tags: ['GDScript', 'Godot 4', 'Android'], image: 'media/godot/pixel-war.webp' },
+  { glyph: 'GD', name: 'Godot', note: 'Seven released games for Android and Windows, built solo in Godot 4 with GDScript.', tags: ['GDScript', 'Godot 4', 'Android'], image: 'media/godot/pixel-war.webp' },
   { glyph: '3D', name: '3D Modeling', note: 'Characters, weapons, props and full environment kits in Blender, low-poly and game-ready.', tags: ['Blender', 'Texturing', 'Low-poly'], image: 'media/dainty/blender-overview.webp' },
   { glyph: 'ANM', name: 'Rigging & Animation', note: 'Creature and character rigs with attack, flight and combo animations for Roblox and Unity.', tags: ['Rigging', 'IK', 'Keyframe'], image: 'media/anim/winged-lion-flight.webp' },
   { glyph: 'FX', name: 'VFX', note: 'Anime and combat effects: slashes, beams, auras, impacts and full skill sets, light enough for mobile.', tags: ['Particles', 'Beams', 'Trails'], image: 'media/vfx/crimson_finish.webp' },
@@ -99,14 +99,29 @@ export interface WorkSection {
 
 export const SECTIONS: WorkSection[] = [
   {
+    id: 'unreal',
+    title: 'Unreal & Unity',
+    blurb: 'Horror games and a cinematic menu in Unreal Engine 5 and Unity. Click a card for the full breakdown.',
+    items: ['locked-in-fear', 'investigation-51', 'ghost-of-yotei-menu'].map(s => fromProject(bySlug(s))),
+  },
+  {
+    id: 'roblox',
+    title: 'Roblox',
+    blurb: 'Roblox work at Zehn Studio 26 (VFX, UI/UX and game systems), and FLEX MCP, my own tool for Roblox Studio.',
+    items: [
+      { key: 'stud-ui-pack', name: 'Stud UI Pack', note: 'Simulator UI kit: HUD, store, shops, upgrades, index, spinner, daily rewards, sell and settings.', sub: 'Roblox UI/UX', badge: 'Roblox', video: 'media/ui/stud-ui-pack-sm.mp4', poster: 'media/ui/stud-ui-pack.webp', full: 'media/ui/stud-ui-pack.mp4' },
+      ...['flex-mcp', 'dainty-gulli-danda', 'mma-combat-vfx', 'vermilian-mask', 'roblox-studio-ui-systems'].map(s => fromProject(bySlug(s))),
+    ],
+  },
+  {
     id: 'modeling',
     title: 'Modeling',
     blurb: `${MODEL_TOTAL} game-ready models across ${COLLECTIONS.length} packs, all live in 3D. Open a pack to turn every model yourself.`,
     archiveLabel: 'packs',
-    items: COLLECTIONS.map(c => ({
+    items: [...COLLECTIONS.map((c): CardItem => ({
       key: c.slug, name: c.title, note: c.note, sub: c.sub, badge: c.engine,
       href: `/collection/${c.slug}`, model: c.cover, elev: c.elev, count: c.models.length, best: !!c.best,
-    })),
+    })), fromProject(bySlug('sword-in-the-stone'), false)],
   },
   {
     id: 'animation',
@@ -128,23 +143,6 @@ export const SECTIONS: WorkSection[] = [
     }),
   },
   {
-    id: 'games',
-    title: 'Games',
-    blurb: 'Games in Unreal Engine 5 and Godot, plus menus and scenes. Click a card for the full breakdown.',
-    items: ['pixel-war', 'locked-in-fear', 'investigation-51', 'ghost-of-yotei-menu', 'sword-in-the-stone'].map(s => fromProject(bySlug(s))),
-  },
-  {
-    id: 'roblox',
-    title: 'Roblox',
-    blurb: 'Roblox work at Zehn Studio 26 (VFX, UI/UX and game systems), and FLEX MCP, my own tool for Roblox Studio.',
-    items: [
-      { key: 'stud-ui-pack', name: 'Stud UI Pack', note: 'Simulator UI kit: HUD, store, shops, upgrades, index, spinner, daily rewards, sell and settings.', sub: 'Roblox UI/UX', badge: 'Roblox', video: 'media/ui/stud-ui-pack-sm.mp4', poster: 'media/ui/stud-ui-pack.webp', full: 'media/ui/stud-ui-pack.mp4' },
-      ...['flex-mcp', 'dainty-gulli-danda', 'mma-combat-vfx', 'vermilian-mask', 'roblox-studio-ui-systems'].map(s => fromProject(bySlug(s))),
-      { key: 'slot-vfx', slot: 'VFX Reel', name: '', note: '', code: '<k>local</k> fx = Combat.cast("slash")\nfx:Play(hrp.CFrame)\n<k>task</k>.wait(0.2)\nfx:Impact(target)' },
-      { key: 'slot-kit', slot: 'Combat Kit', name: '', note: '' },
-    ],
-  },
-  {
     id: 'apps',
     title: 'Apps & Web',
     blurb: 'Sites and apps for clients and side projects, built in Flutter and React.',
@@ -152,20 +150,6 @@ export const SECTIONS: WorkSection[] = [
     items: [
       ...['founders-360', 'flowtiva'].map(s => fromProject(bySlug(s))),
       ...['essence', 'courier-management-system'].map(s => fromProject(bySlug(s), false)),
-    ],
-  },
-  {
-    id: 'godot',
-    title: 'Godot',
-    blurb: 'Games in Godot 4 and GDScript, out now for Android and Windows.',
-    items: [
-      { ...fromProject(bySlug('pixel-war')), video: 'media/godot/pixel-war-sm.mp4', poster: 'media/godot/pixel-war.webp', full: 'media/godot/pixel-war-trailer.mp4' },
-      fromProject(bySlug('comet-in-bloom')),
-      // card.webp = the menu in the card's 4:3 shape, so the title is not cut off
-      ...['the-dream-laundry', 'rhyme-before-bed', 'web-warden'].map(s => ({ ...fromProject(bySlug(s)), image: `projectImages/${s}/card.webp` })),
-      fromProject(bySlug('knit-beat')),
-      { key: 'godot-2', slot: 'Shader Lab', name: '', note: '' },
-      { key: 'godot-3', slot: 'Tools & Plugins', name: '', note: '' },
     ],
   },
 ];
@@ -207,6 +191,20 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    slug: 'shadow-switch-rooms',
+    title: 'Shadow Switch Rooms',
+    status: 'Out now',
+    blurb: 'A calm puzzle game about light and shadow. Move the lamp, turn shadows into bridges and freeze one to cross ten rooms.',
+    facts: ['Godot 4', 'Android', 'Windows', 'Free'],
+    poster: 'media/godot/shadow-switch-rooms.webp',
+    video: 'media/godot/shadow-switch-rooms-sm.mp4',
+    trailer: 'media/godot/shadow-switch-rooms-trailer.mp4',
+    stores: [
+      { label: 'Download for Android', url: `${SHADOW_FILES}/Shadow-Switch-Rooms.apk`, primary: true },
+      { label: 'For Windows', url: `${SHADOW_FILES}/Shadow-Switch-Rooms-Windows.zip` },
+    ],
+  },
+  {
     slug: 'pixel-war',
     title: 'Pixel War',
     status: 'Out now',
@@ -222,5 +220,13 @@ export const RELEASES: Release[] = [
   },
 ];
 
+// The smaller released games, as cards under the two big ones. Every released game belongs in "My Games"
+// and nowhere else on the home page. card.webp = the menu in the card's 4:3 shape, so the title is not cut off.
+export const MORE_GAMES: CardItem[] = [
+  fromProject(bySlug('comet-in-bloom')),
+  ...['the-dream-laundry', 'rhyme-before-bed', 'web-warden'].map(s => ({ ...fromProject(bySlug(s)), image: `projectImages/${s}/card.webp` })),
+  fromProject(bySlug('knit-beat')),
+].map(g => ({ ...g, badge: undefined, sub: g.sub?.replace(/^Godot 4 /, '') }));
+
 // Slim bar above the header. Bump `id` for a new announcement so visitors who closed the old one see it.
-export const ANNOUNCEMENT = { id: 'pixel-war-launch', tag: 'New release', text: 'Pixel War is out now on Android and Windows', cta: 'Play free', href: '/#my-games' };
+export const ANNOUNCEMENT = { id: 'shadow-switch-rooms-launch', tag: 'New release', text: 'Shadow Switch Rooms is out now on Android and Windows', cta: 'Play free', href: '/#my-games' };

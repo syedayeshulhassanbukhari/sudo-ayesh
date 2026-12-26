@@ -236,6 +236,8 @@ export interface Project {
 // Downloads of the small Godot games. A new version gets a new release tag: change it here.
 const GAME_FILES = 'https://github.com/syedayeshulhassanbukhari/sudo-ayesh/releases/download/games-v0.1';
 
+export const SHADOW_FILES = 'https://github.com/syedayeshulhassanbukhari/sudo-ayesh/releases/download/shadow-switch-rooms-v1.0';
+
 const installFaq = (game: string) => [
   {
     q: `How do I install ${game} on Android?`,
@@ -249,6 +251,48 @@ const installFaq = (game: string) => [
 
 // Order here is the order on the page (List view). The Timeline view sorts by `sortKey`.
 export const PROJECTS: Project[] = [
+  {
+    slug: 'shadow-switch-rooms',
+    title: 'Shadow Switch Rooms',
+    kind: 'Godot 4 Light and Shadow Puzzle Game',
+    summary:
+      'A calm 2D puzzle game for Android and Windows: move the lamp, turn shadows into bridges and freeze one to reach the door.',
+    overview: [
+      'Every room has a lamp on a rail and blocks that hang above the gaps. A shadow that falls across a gap becomes a bridge. Slide the lamp, move the blocks, and walk a small round character to the door.',
+      'One shadow can be frozen, so it stays while the light moves on. Later rooms add star switches that need light and lanterns that let you change the room on the way. There are ten rooms in two chapters, the Night House and the Moonlit Greenhouse, with no timers, lives or fail screens.',
+    ],
+    highlights: [
+      'Shadows are worked out from the real positions of the lamp and the blocks, so the picture and the puzzle always match.',
+      'Freeze keeps one shadow in place, which makes the order of the moves the real puzzle.',
+      'A small moth shows the next step when a player is stuck, and can be switched off.',
+      'Art made in Blender, with hand-made buttons, signs and menus in the same style.',
+      'Music and sounds made with code, separate volume settings, vibration and a calm mode with less movement.',
+      'Automatic tests play the rooms with real touches, to check that they can be finished.',
+    ],
+    role: 'Solo developer',
+    engine: 'Godot 4',
+    engineIcon: 'siGodotengine',
+    period: '2026',
+    sortKey: '2026-12',
+    status: 'Live',
+    categories: ['Games'],
+    tags: ['Godot 4', 'GDScript', 'Puzzle', 'Cozy', 'Blender', 'Android', 'Windows'],
+    platforms: ['Android', 'Windows'],
+    links: [
+      { label: 'Download for Android', url: `${SHADOW_FILES}/Shadow-Switch-Rooms.apk`, kind: 'play' },
+      { label: 'Download for Windows', url: `${SHADOW_FILES}/Shadow-Switch-Rooms-Windows.zip`, kind: 'site' },
+      { label: 'Watch trailer', url: 'https://syedayeshulhassanbukhari.github.io/sudo-ayesh/media/godot/shadow-switch-rooms-trailer.mp4', kind: 'video' },
+    ],
+    image: 'projectImages/shadow-switch-rooms/cover.webp',
+    gallery: [
+      { src: 'projectImages/shadow-switch-rooms/freeze.webp', caption: 'The frozen shadow stays as a bridge while the lamp lights the star' },
+      { src: 'projectImages/shadow-switch-rooms/two-bridges.webp', caption: 'Two gaps and two blocks in the Night House' },
+      { src: 'projectImages/shadow-switch-rooms/twin-stars.webp', caption: 'Twin Stars, a room in the Moonlit Greenhouse' },
+      { src: 'projectImages/shadow-switch-rooms/rooms.webp', caption: 'The room list hangs on a string' },
+    ],
+    accent: '#ffc95c',
+    faq: installFaq('Shadow Switch Rooms'),
+  },
   {
     slug: 'pixel-war',
     title: 'Pixel War',

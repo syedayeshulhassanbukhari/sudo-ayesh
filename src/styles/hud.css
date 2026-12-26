@@ -391,6 +391,8 @@ html.fx-cursor .hx-vbox button { cursor: pointer !important; }
 
 /* ---------- My Games: released games with store buttons ---------- */
 .hx-releases { display: grid; gap: 20px; }
+.hx-more-games { margin-top: 32px; }
+@media (max-width: 640px) { .hx-more-games { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hx-more-games .hx-card p, .hx-more-games .hx-pend { display: none; } }
 .hx-release { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--acc); }
 .hx-release-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1220; }
 .hx-release-media video { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }

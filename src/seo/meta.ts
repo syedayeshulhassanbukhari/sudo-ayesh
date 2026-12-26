@@ -230,7 +230,7 @@ export function projectMeta(p: Project): PageMeta {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: PROFILE.name, item: absUrl() },
-          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${absUrl()}#projects` },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${absUrl()}#my-games` },
           { '@type': 'ListItem', position: 3, name: p.title, item: absUrl(projectPath(p.slug)) },
         ],
       },
