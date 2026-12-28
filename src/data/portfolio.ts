@@ -230,6 +230,7 @@ export interface Project {
   clientWork?: boolean;
   // Set for tools and programs, so search engines get "software" data instead of "video game".
   software?: { category: string; os: string; repo: string; languages: string[] };
+  badge?: { url: string; image: string; alt: string; width: number; height: number }; // badge of a directory that lists the project; Serverdex checks that this link stays
   faq?: { q: string; a: string }[]; // questions on the project page, also structured data and llms-full.txt
 }
 
@@ -580,6 +581,13 @@ export const PROJECTS: Project[] = [
     ],
     accent: '#1f5eff',
     software: { category: 'DeveloperApplication', os: 'Windows 10, Windows 11', repo: 'https://github.com/syedayeshulhassanbukhari/FLEX-MCP', languages: ['Rust', 'Luau'] },
+    badge: {
+      url: 'https://serverdex.io/server/io-github-syedayeshulhassanbukhari-flex-roblox-mcp?utm_source=badge',
+      image: 'https://serverdex.io/brand/badge.svg',
+      alt: 'FLEX MCP for Roblox Studio — listed on Serverdex',
+      width: 123,
+      height: 40,
+    },
     faq: [
       {
         q: 'How do I connect Claude, Cursor or Codex to Roblox Studio?',

@@ -104,6 +104,11 @@ export default function ProjectPage() {
                 <Link to={`/guide/${g.slug}/`} className="text-toon-glow underline underline-offset-4 hover:text-white">{g.title}</Link>
               </p>
             ))}
+            {project.badge && (
+              <a href={project.badge.url} className="inline-block">
+                <img src={project.badge.image} alt={project.badge.alt} width={project.badge.width} height={project.badge.height} loading="lazy" />
+              </a>
+            )}
           </aside>
         </div>
 
